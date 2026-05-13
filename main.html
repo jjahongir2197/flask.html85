@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social Feed</title>
+</head>
+<body>
+
+    <h1>Mini Social Feed</h1>
+
+    <form method="POST">
+
+        <input type="text" name="user" placeholder="User">
+        <input type="text" name="text" placeholder="Post">
+
+        <button>Post</button>
+
+    </form>
+
+    <hr>
+
+    {% for p in posts %}
+
+        <h3>{{ p.user }}</h3>
+        <p>{{ p.text }}</p>
+
+        <p>Likes: {{ p.likes }}</p>
+
+        <a href="/like/{{ loop.index0 }}">Like</a>
+
+        <form method="POST" action="/comment/{{ loop.index0 }}">
+            <input type="text" name="comment" placeholder="Comment">
+            <button>Add</button>
+        </form>
+
+        {% for c in p.comments %}
+            <p>- {{ c }}</p>
+        {% endfor %}
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>
